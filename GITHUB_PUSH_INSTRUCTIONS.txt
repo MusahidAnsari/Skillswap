@@ -1,0 +1,27 @@
+# GitHub Push Instructions
+
+## After creating your GitHub repository, run these commands:
+
+# Replace YOUR_USERNAME with your actual GitHub username
+# Replace REPO_NAME with your repository name
+
+git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+git branch -M main
+git push -u origin main
+
+## Example:
+# git remote add origin https://github.com/sumitrai5001/skillswap-platform.git
+# git branch -M main
+# git push -u origin main
+
+## You'll be prompted to enter your GitHub credentials:
+# Username: your_github_username
+# Password: your_personal_access_token (NOT your GitHub password)
+
+## To create a Personal Access Token:
+# 1. Go to GitHub Settings > Developer settings > Personal access tokens > Tokens (classic)
+# 2. Click "Generate new token (classic)"
+# 3. Give it a name like "SkillSwap Project"
+# 4. Select scopes: repo (all)
+# 5. Click "Generate token"
+# 6. Copy the token and use it as password when pushing

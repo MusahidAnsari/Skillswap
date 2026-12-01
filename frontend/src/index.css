@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: #f6f4ed;
+    --surface: #fffdf8;
+    --ink: #18312d;
+    --muted: #687873;
+    --line: #dde3dc;
+    --brand: #176b62;
+    --brand-dark: #10564f;
+    --accent: #e66f4f;
+  }
+
+  * { @apply transition-colors duration-200; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply antialiased;
+    margin: 0;
+    min-width: 320px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  button, input, textarea, select { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 {
+    letter-spacing: -0.035em;
+  }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+}
+
+@layer utilities {
+  .glass { @apply bg-white/80 backdrop-blur-md; }
+  .glass-dark { @apply bg-gray-900/80 backdrop-blur-md; }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track { background: #ecefe8; }
+::-webkit-scrollbar-thumb { background: #b2beb7; border-radius: 999px; border: 3px solid #ecefe8; }
+::-webkit-scrollbar-thumb:hover { background: #889a91; }
+
+/* Shared surfaces and controls */
+.bg-gray-50 { background-color: var(--canvas) !important; }
+.dark .dark\:bg-gray-900 { background-color: #111b19 !important; }
+.dark .dark\:bg-gray-800 { background-color: #1a2926 !important; }
+.bg-white { background-color: var(--surface) !important; }
+.rounded-xl { border-radius: 16px !important; }
+.rounded-lg { border-radius: 10px !important; }
+.rounded-2xl { border-radius: 18px !important; }
+.rounded-3xl { border-radius: 24px !important; }
+.shadow-sm { box-shadow: 0 8px 30px rgba(31, 58, 51, 0.055) !important; }
+.shadow-md { box-shadow: 0 16px 40px rgba(31, 58, 51, 0.09) !important; }
+.border-gray-200 { border-color: #dde3dc !important; }
+.dark .border-gray-700 { border-color: #31443f !important; }
+.text-gray-900, .dark .dark\:text-gray-100 { color: var(--ink) !important; }
+.dark .dark\:text-white { color: #f7f8f4 !important; }
+.text-gray-600, .text-gray-700 { color: #586963 !important; }
+.dark .dark\:text-gray-300,
+.dark .dark\:text-gray-400 { color: #aebcb5 !important; }
+
+input, textarea, select {
+  border-radius: 10px !important;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #77aaa1 !important;
+  box-shadow: 0 0 0 3px rgba(23, 107, 98, 0.11) !important;
+}
+
+/* Keep existing components aligned to the new palette */
+.bg-blue-600, .dark .dark\:bg-blue-500,
+.bg-green-600, .dark .dark\:bg-green-500,
+.bg-purple-600, .dark .dark\:bg-purple-500 {
+  background-color: var(--brand) !important;
+}
+.hover\:bg-blue-700:hover,
+.dark .dark\:hover\:bg-blue-600:hover,
+.hover\:bg-green-700:hover,
+.dark .dark\:hover\:bg-green-600:hover,
+.hover\:bg-purple-700:hover,
+.dark .dark\:hover\:bg-purple-600:hover {
+  background-color: var(--brand-dark) !important;
+}
+.bg-blue-50, .bg-green-50, .bg-purple-50 {
+  background-color: #edf3ed !important;
+}
+.border-blue-200, .border-green-200, .border-purple-200 {
+  border-color: #cfddd5 !important;
+}
+.text-blue-600, .text-blue-700, .text-green-600,
+.text-purple-600, .text-blue-400, .text-green-400,
+.text-purple-400, .dark .dark\:text-blue-400,
+.dark .dark\:text-green-400, .dark .dark\:text-purple-400 {
+  color: var(--brand) !important;
+}
+
+.dark .dark\:bg-blue-900\/30,
+.dark .dark\:bg-green-900\/30,
+.dark .dark\:bg-purple-900\/30 {
+  background-color: rgba(80, 138, 126, 0.14) !important;
+}
