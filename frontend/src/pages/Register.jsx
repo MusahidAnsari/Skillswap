@@ -18,15 +18,8 @@ const Register = () => {
 
     try {
       const { data } = await authAPI.register(formData);
-      
-      if (data.requiresOTP) {
-        // OTP enabled - go to verification
-        navigate('/verify-otp', { state: { email: formData.email } });
-      } else {
-        // OTP disabled - direct login
-        login(data);
-        navigate('/dashboard');
-      }
+      login(data);
+      navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     } finally {

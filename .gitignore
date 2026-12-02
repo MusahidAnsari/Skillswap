@@ -1,15 +1,19 @@
-# Ignore Markdown documentation as requested
-*.md
-
 # Dependencies and build output
 node_modules/
+**/node_modules/
 frontend/dist/
 backend/dist/
+coverage/
 
-# Local environment and credentials
+# Local environment and credentials; keep only redacted examples
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
 
 # Logs and local OS/editor files
 *.log

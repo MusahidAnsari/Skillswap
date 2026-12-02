@@ -28,11 +28,7 @@ const Login = () => {
       }
     } catch (err) {
       const errorData = err.response?.data;
-      if (errorData?.requiresVerification) {
-        navigate('/verify-otp', { state: { email: formData.email } });
-      } else {
-        setError(errorData?.message || 'Login failed');
-      }
+      setError(errorData?.message || 'Login failed');
     } finally {
       setLoading(false);
     }

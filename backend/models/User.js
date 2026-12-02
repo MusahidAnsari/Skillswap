@@ -22,11 +22,7 @@ const userSchema = new mongoose.Schema({
   }],
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
   lastActive: { type: Date, default: Date.now },
-  isVerified: { type: Boolean, default: false },
   onboardingCompleted: { type: Boolean, default: false },
-  otp: { type: String },
-  otpExpires: { type: Date },
-  otpAttempts: { type: Number, default: 0 },
   createdAt: { type: Date, default: Date.now }
 });
 

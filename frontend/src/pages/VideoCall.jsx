@@ -27,31 +27,6 @@ export default function VideoCall() {
   const user = useAuthStore((state) => state.user);
 
   useEffect(() => {
-    if (socket && sessionId && user) {
-      socket.emit('join-session', { sessionId, userId: user._id });
-
-      socket.on('incoming-call', handleIncomingCall);
-      socket.on('call-accepted', handleCallAccepted);
-      socket.on('receive-ice-candidate', handleReceiveIceCandidate);
-      socket.on('call-ended', handleCallEnded);
-
-      return () => {
-        socket.off('incoming-call');
-        socket.off('call-accepted');
-        socket.off('receive-ice-candidate');
-        socket.off('call-ended');
-      };
-    }
-  }, [socket, sessionId, user]);
-
-  // Cleanup on component unmount
-  useEffect(() => {
-    return () => {
-      cleanup();
-    };
-  }, []);
-
-  useEffect(() => {
     if (localStream && localVideoRef.current) {
       localVideoRef.current.srcObject = localStream;
     }
@@ -94,7 +69,7 @@ export default function VideoCall() {
     }
   };
 
-  const handleIncomingCall = async ({ offer, callerId, callerName }) => {
+  const handleIncomingCall = async ({ offer, callerName }) => {
     console.log('Incoming call from:', callerName);
     setIsReceivingCall(true);
     setCallerName(callerName || 'Someone');
@@ -231,6 +206,32 @@ export default function VideoCall() {
     setIsReceivingCall(false);
     pendingOfferRef.current = null;
   };
+
+  useEffect(() => {
+    if (socket && sessionId && user) {
+      socket.emit('join-session', { sessionId, userId: user._id });
+
+      socket.on('incoming-call', handleIncomingCall);
+      socket.on('call-accepted', handleCallAccepted);
+      socket.on('receive-ice-candidate', handleReceiveIceCandidate);
+      socket.on('call-ended', handleCallEnded);
+
+      return () => {
+        socket.off('incoming-call');
+        socket.off('call-accepted');
+        socket.off('receive-ice-candidate');
+        socket.off('call-ended');
+      };
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [socket, sessionId, user]);
+
+  useEffect(() => {
+    return () => {
+      cleanup();
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="fixed inset-0 bg-black">

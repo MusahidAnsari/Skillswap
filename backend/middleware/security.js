@@ -32,12 +32,6 @@ const authLimiter = rateLimit({
   message: 'Too many login attempts'
 });
 
-const otpLimiter = rateLimit({
-  windowMs: 5 * 60 * 1000, // 5 minutes
-  max: 10, // allow 10 OTP requests per 5 minutes
-  message: 'Too many OTP requests. Please wait before requesting again.'
-});
-
 // Security middleware
 const securityMiddleware = [
   helmet({
@@ -57,7 +51,6 @@ module.exports = {
   logger,
   limiter,
   authLimiter,
-  otpLimiter,
   securityMiddleware,
   morganLogger: morgan('combined', { stream: { write: message => logger.info(message.trim()) } })
 };

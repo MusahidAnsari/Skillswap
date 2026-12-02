@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { io } from 'socket.io-client';
 import useAuthStore from '../store/authStore';
@@ -8,10 +9,10 @@ export const useSocket = () => useContext(SocketContext);
 
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
-  const [isConnected, setIsConnected] = useState(false);
   const user = useAuthStore((state) => state.user);
   const reconnectTimeoutRef = useRef(null);
   const mountedRef = useRef(true);
+  const socketRef = useRef(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -31,7 +32,6 @@ export const SocketProvider = ({ children }) => {
       newSocket.on('connect', () => {
         if (mountedRef.current) {
           console.log('Socket connected');
-          setIsConnected(true);
           if (reconnectTimeoutRef.current) {
             clearTimeout(reconnectTimeoutRef.current);
             reconnectTimeoutRef.current = null;
@@ -42,31 +42,25 @@ export const SocketProvider = ({ children }) => {
       newSocket.on('disconnect', (reason) => {
         if (mountedRef.current) {
           console.log('Socket disconnected:', reason);
-          setIsConnected(false);
         }
       });
 
       newSocket.on('connect_error', (error) => {
         console.error('Socket connection error:', error);
-        if (mountedRef.current) {
-          setIsConnected(false);
-        }
       });
 
       newSocket.on('reconnect', (attemptNumber) => {
         if (mountedRef.current) {
           console.log('Socket reconnected after', attemptNumber, 'attempts');
-          setIsConnected(true);
         }
       });
 
       newSocket.on('reconnect_failed', () => {
         console.error('Socket reconnection failed');
-        if (mountedRef.current) {
-          setIsConnected(false);
-        }
       });
 
+      socketRef.current = newSocket;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSocket(newSocket);
 
       return () => {
@@ -78,11 +72,11 @@ export const SocketProvider = ({ children }) => {
         newSocket.close();
       };
     } else {
-      if (socket) {
-        socket.removeAllListeners();
-        socket.close();
+      if (socketRef.current) {
+        socketRef.current.removeAllListeners();
+        socketRef.current.close();
+        socketRef.current = null;
         setSocket(null);
-        setIsConnected(false);
       }
     }
 

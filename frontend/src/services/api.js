@@ -30,8 +30,6 @@ API.interceptors.response.use(
 
 export const authAPI = {
   register: (data) => API.post('/auth/register', data),
-  verifyOTP: (data) => API.post('/auth/verify-otp', data),
-  resendOTP: (data) => API.post('/auth/resend-otp', data),
   login: (data) => API.post('/auth/login', data),
   getProfile: () => API.get('/auth/profile'),
   completeOnboarding: (data) => API.post('/auth/complete-onboarding', data),

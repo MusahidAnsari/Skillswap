@@ -20,17 +20,25 @@ const adminRoutes = require('./routes/adminRoutes');
 const app = express();
 const server = http.createServer(app);
 
-const allowedOrigins = [
+const allowedOrigins = new Set([
   'http://localhost:5173',
+  'http://127.0.0.1:5173',
   'https://graceful-snickerdoodle-9171ec.netlify.app',
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  ...(process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+]);
+
+const corsOptions = {
+  origin(origin, callback) {
+    callback(null, !origin || allowedOrigins.has(origin));
+  },
+  credentials: true
+};
 
 const io = new Server(server, {
-  cors: { 
-    origin: allowedOrigins,
-    credentials: true 
-  },
+  cors: corsOptions,
   transports: ['websocket', 'polling'],
   pingTimeout: 60000,
   pingInterval: 25000
@@ -42,10 +50,7 @@ connectDB();
 // Security & Logging Middleware
 app.use(securityMiddleware);
 app.use(morganLogger);
-app.use(cors({
-  origin: allowedOrigins,
-  credentials: true
-}));
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '10mb' }));
 
 // Routes

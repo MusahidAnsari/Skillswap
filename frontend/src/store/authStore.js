@@ -12,7 +12,7 @@ const getTabId = () => {
   return window.tabId;
 };
 
-const useAuthStore = create((set, get) => ({
+const useAuthStore = create((set) => ({
   user: null,
   token: null,
   isAuthenticated: false,
