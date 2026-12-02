@@ -1,8 +1,16 @@
 import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const usesLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(?:\/|$)/i.test(configuredApiUrl || '');
+
+export const API_BASE_URL = import.meta.env.PROD && (!configuredApiUrl || usesLocalhost)
+  ? 'https://skillswap-ufui.onrender.com/api'
+  : configuredApiUrl || 'http://localhost:5000/api';
+export const SOCKET_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, '');
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: API_BASE_URL,
 });
 
 API.interceptors.request.use((config) => {

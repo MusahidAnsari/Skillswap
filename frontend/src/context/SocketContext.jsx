@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { io } from 'socket.io-client';
 import useAuthStore from '../store/authStore';
+import { SOCKET_BASE_URL } from '../services/api';
 
 const SocketContext = createContext();
 
@@ -18,9 +19,7 @@ export const SocketProvider = ({ children }) => {
     mountedRef.current = true;
     
     if (user) {
-      const socketURL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
-      
-      const newSocket = io(socketURL, {
+      const newSocket = io(SOCKET_BASE_URL, {
         transports: ['websocket', 'polling'],
         timeout: 20000,
         reconnection: true,

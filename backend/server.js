@@ -23,6 +23,7 @@ const server = http.createServer(app);
 const allowedOrigins = new Set([
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'https://skillswap-musahid.vercel.app',
   'https://graceful-snickerdoodle-9171ec.netlify.app',
   ...(process.env.FRONTEND_URL || '')
     .split(',')
